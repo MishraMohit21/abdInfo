@@ -1,11 +1,24 @@
 # adbinfo
 
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
+[![CMake](https://img.shields.io/badge/CMake-3.10%2B-064F8C.svg)](https://cmake.org/)
+[![Platform](https://img.shields.io/badge/Platform-Linux-2ea44f.svg)](#requirements)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
+
+## Demo
+
+![adbinfo --all demo](demo/Screenshot.png)
+
 `adbinfo` is a focused CLI wrapper around ADB for one job: query device info and print it in a clean structure.
 
 It is built for fast post-flash verification:
 - read key build properties
 - compare expected build vs actual build
 - return script-friendly exit codes
+
+## Why I Built This
+
+I built this in week 1 of my automotive IVI internship. During flashing and validation, I was manually running `getprop` commands on real dashboard hardware and visually checking build details each time. This tool turned that repetitive manual verification into a single structured command with a scriptable pass/fail check.
 
 ## What It Does
 
@@ -66,6 +79,39 @@ This prints sections like:
 - `Android Build`
 - `Build Tags`
 - `Fingerprints`
+
+### Real Device Example (`--all`)
+
+```text
+[Device]
+Brand                       : Redmi
+Model                       : M2101K7BI
+Device                      : secret
+Board Platform              : mt6785
+Build Type                  : user
+
+[Android Build]
+Android Version             : 13
+SDK                         : 33
+Build ID                    : TP1A.220624.014
+Display ID                  : TP1A.220624.014
+Incremental                 : V14.0.11.0.TKLINXM
+Build Date                  : Wed Aug 21 02:21:47 UTC 2024
+Security Patch              : 2024-07-01
+Description                 : missi_phoneext4_global-user 13 TP1A.220624.014 V14.0.11.0.TKLINXM release-keys
+
+[Build Tags]
+ro.build.tags               : release-keys
+ro.system.build.tags        : release-keys
+ro.vendor.build.tags        : release-keys
+ro.product.build.tags       : release-keys
+
+[Fingerprints]
+ro.build.fingerprint        : Redmi/secret_in/secret:13/TP1A.220624.014/V14.0.11.0.TKLINXM:user/release-keys
+ro.system.build.fingerprint : Xiaomi/missi/missi:13/TP1A.220624.014/V14.0.11.0.TKLINXM:user/release-keys
+ro.vendor.build.fingerprint : Redmi/secret_in/secret:12/SP1A.210812.016/V14.0.11.0.TKLINXM:user/release-keys
+ro.product.build.fingerprint: Xiaomi/miproduct_rosemary_in/missi:13/TP1A.220624.014/V14.0.11.0.TKLINXM:user/release-keys
+```
 
 ### 3. Get one property
 
@@ -224,3 +270,12 @@ Use this sequence after flashing:
 
 - `--verify-build` currently compares against `ro.build.display.id`.
 - `--all` is optimized for readability, while `--build-props` is optimized for full low-level visibility.
+
+## Planned / Coming Soon
+
+- Multi-device targeting (`--serial <device_id>`) for lab setups.
+- JSON output mode (`--json`) for CI pipelines and dashboard ingestion.
+
+## License
+
+MIT
